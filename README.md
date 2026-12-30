@@ -6,7 +6,7 @@
 
 A Windower 4 addon for Final Fantasy XI that runs your Mog Garden furrows for you: plant, fertilize, wait, harvest, repeat.
 
-**Version:** 3.0 · **By:** Linktri & Algar
+**Version:** 3.0.1 · **By:** Linktri & Algar
 
 ## What you need
 
@@ -63,7 +63,7 @@ Changes made with `config` last until the addon is reloaded. They aren't saved t
 
 1. **Plant:** targets each furrow and plants the seed.
 2. **Fertilize:** starts right after planting.
-3. **Wait:** 30 minutes by default, with reminders in chat.
+3. **Wait:** 30 minutes by default, with chat reminders at 20, 10 and 5 minutes left.
 4. **Harvest:** harvests each furrow, then starts over.
 
 The cycle keeps going as long as at least one furrow works in each step. Messages like "Successfully planted 2 out of 3 furrows" are normal if you have fewer than three.
@@ -85,6 +85,7 @@ The cycle keeps going as long as at least one furrow works in each step. Message
 
 ## Version history
 
+- **3.0.1:** Fixed the harvest reminders, which came at 10, 9 and 8 minutes left
 - **3.0:** Adjustable wait time; renamed to Furrow2 with the short command `//fu`
 - **2.1:** Added fertilizing and the 30-minute wait
 - **2.0:** Better targeting, error handling and menu navigation

@@ -1,6 +1,6 @@
 _addon.name = 'Furrow2'
 _addon.author = 'Linktri & Algar'
-_addon.version = '3.0'
+_addon.version = '3.0.1'
 _addon.language = 'english'
 _addon.commands = {'furrow2', 'fu'}
 
@@ -315,17 +315,25 @@ local function main_loop(seed_name, fertilizer_name)
     log('Waiting ' .. math.floor(config.fertilize_wait_time / 60) .. ' minutes after fertilizing before harvest')
     local elapsed = 0
     local next_reminder_index = 1
+    -- Move past every reminder that is due at (or before) this much time left
+    local function skip_reminders(remaining)
+        while config.fertilize_reminder_intervals[next_reminder_index]
+            and config.fertilize_reminder_intervals[next_reminder_index] >= remaining do
+            next_reminder_index = next_reminder_index + 1
+        end
+    end
+    skip_reminders(config.fertilize_wait_time) -- a short wait has no use for the longer reminders
     
     while elapsed < config.fertilize_wait_time and state.running do
         coroutine.sleep(60) -- Check every minute
         elapsed = elapsed + 60
         
-        -- Check for fertilize reminders
-        if next_reminder_index <= #config.fertilize_reminder_intervals and 
-           elapsed >= config.fertilize_reminder_intervals[next_reminder_index] then
-            local remaining_minutes = math.floor((config.fertilize_wait_time - elapsed) / 60)
-            log('Reminder: Harvest will begin in ' .. remaining_minutes .. ' minutes after fertilizing. Use //fu stop to cancel.')
-            next_reminder_index = next_reminder_index + 1
+        -- Check for fertilize reminders (the intervals are seconds left until harvest)
+        local remaining = config.fertilize_wait_time - elapsed
+        local next_reminder = config.fertilize_reminder_intervals[next_reminder_index]
+        if next_reminder and remaining > 0 and remaining <= next_reminder then
+            log('Reminder: Harvest will begin in ' .. math.ceil(remaining / 60) .. ' minutes. Use //fu stop to cancel.')
+            skip_reminders(remaining)
         end
     end
     
@@ -498,5 +506,5 @@ windower.register_event('unload', function()
 end)
 
 -- Initial message
-log('Furrow2 v3.0 loaded by Linktri & Algar. Use //fu help for commands.')
+log('Furrow2 v3.0.1 loaded by Linktri & Algar. Use //fu help for commands.')
 notice('Please ensure at least one Garden Furrow is unlocked for proper operation.')
