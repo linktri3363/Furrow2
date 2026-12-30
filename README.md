@@ -1,158 +1,93 @@
-Furrow2 Addon v3.0 - User Guide
-Overview
-Furrow2 is an automated gardening addon for Final Fantasy XI that manages your Mog Garden furrows. It automates the complete cycle of planting seeds, applying fertilizer, and harvesting crops with precise timing and error handling. Created by Linktri & Algar.
+> [!CAUTION]
+> # 🛑 DO NOT CONTACT ME IN GAME ABOUT THIRD-PARTY CONTENT OR ADD-ONS 🛑
+> **This means no tells, no party chat, no linkshell chat. Do not bring it up in game at all.**
 
-Features
-Automated Full Cycle: Plant → Fertilize → Wait 30 minutes → Harvest
-Smart Targeting: Automatically finds and targets all three Garden Furrows
-Flexible Items: Supports any seed and fertilizer items
-Timing Reminders: Regular notifications during wait periods
-Error Recovery: Robust error handling and retry mechanisms
-Manual Control: Individual commands for plant, fertilize, or harvest operations
-Requirements
-Mog Garden Access: Must have access to your Mog Garden
-Garden Furrows: At least one furrow must be unlocked (works with 1, 2, or 3 furrows)
-Items in Inventory: Seeds and fertilizer must be in your inventory
-Positioning: Stand near the furrows before starting
-Installation
-Place furrow2.lua in your Windower addons folder
-Load the addon with //lua load furrow2 or add to startup
-Verify installation with //fu help
-Default Settings
-The addon is designed to work flexibly with your current furrow setup:
+# Furrow2
 
-1 Furrow Available: Will plant, fertilize, and harvest that single furrow
-2 Furrows Available: Will process both available furrows
-3 Furrows Available: Will process all three furrows (maximum efficiency)
-Success Criteria: The cycle continues as long as at least one furrow is successfully processed in each phase. You'll see status messages like "Successfully planted 2 out of 3 furrows" to track progress.
+A Windower 4 addon for Final Fantasy XI that runs your Mog Garden furrows for you: plant, fertilize, wait, harvest, repeat.
 
-Upgrading: As you unlock additional furrows, the addon will automatically detect and use them without any configuration changes.
+**Version:** 3.0 · **By:** Linktri & Algar
 
-Default Seed: "Revival Root"
-Default Fertilizer: "Miracle Mulch"
-Harvest Wait Time: 30 minutes after fertilizing
-Debug Mode: Disabled
-Commands
-Main Commands
-//fu start [seed] [fertilizer]
-//furrow2 start [seed] [fertilizer]
-Begins the full automated cycle with optional custom items.
+## What you need
 
-Example: //fu start "Revival Root" "Miracle Mulch"
-Example: //fu start (uses defaults)
-//fu stop
-//fu abort
-Immediately stops all running operations.
+- Access to your Mog Garden, with at least one furrow unlocked. It works with 1, 2 or 3.
+- Seeds and fertilizer in your inventory
+- To be standing near the furrows when you start
 
-//fu status
-Shows current status, elapsed time, and active operations.
+## Installation
 
-Individual Operations
-//fu plant [seed]
-Performs only the planting cycle.
+1. Put `Furrow2.lua` in `Windower/addons/Furrow2/`.
+2. In game: `//lua load furrow2`
+3. `//fu help` lists the commands.
 
-Example: //fu plant "Gysahl Greens"
-//fu fertilize [fertilizer]
-Performs only the fertilizing cycle.
+## Commands
 
-Example: //fu fertilize "Tree Cuttings"
-//fu harvest
-Performs only the harvesting cycle.
+`//fu` and `//furrow2` both work. Put names with spaces in quotes.
 
-Configuration
-//furrow config debug
-Toggles debug mode on/off for detailed logging.
+| Command | What it does |
+|---|---|
+| `//fu start [seed] [fertilizer]` | Run the full cycle until you stop it. Uses the defaults if you leave the names out |
+| `//fu stop` (or `abort`) | Stop everything |
+| `//fu status` | Show what it's doing and how long it's been running |
+| `//fu plant [seed]` | Plant only |
+| `//fu fertilize [fertilizer]` | Fertilize only |
+| `//fu harvest` | Harvest only |
+| `//fu config seed <name>` | Change the default seed |
+| `//fu config fertilizer <name>` | Change the default fertilizer |
+| `//fu config waittime <1-180>` | Minutes to wait between fertilizing and harvesting |
+| `//fu config debug` | Turn detailed messages on or off |
+| `//fu config show` | Show the current settings |
+| `//fu help` | List the commands |
 
-//furrow config seed <name>
-Changes the default seed item.
+Examples:
 
-Example: //furrow config seed "Gysahl Greens"
-//furrow config fertilizer <name>
-Changes the default fertilizer item.
+```
+//fu start
+//fu start "Revival Root" "Miracle Mulch"
+//fu plant "Gysahl Greens"
+//fu config waittime 45
+```
 
-Example: //furrow config fertilizer "Tree Cuttings"
-//furrow help
-Displays all available commands and current defaults.
+### Defaults
 
-Operation Cycle
-Full Automated Cycle
-Planting Phase: Targets each available furrow and plants the specified seed
-Fertilizing Phase: Immediately applies fertilizer to each planted furrow
-Waiting Phase: Waits 30 minutes with periodic reminders
-Harvesting Phase: Harvests all mature crops
-Loop: Automatically restarts the cycle (optional)
-Note: The addon works with 1, 2, or 3 furrows. It will process all available furrows and continue the cycle as long as at least one furrow is successfully handled in each phase.
+| Setting | Default |
+|---|---|
+| Seed | Revival Root |
+| Fertilizer | Miracle Mulch |
+| Wait before harvest | 30 minutes |
+| Debug messages | Off |
 
-Timing Details
-Plant → Fertilize: Immediate (no delay)
-Fertilize → Harvest: Configurable wait time (default: 30 minutes)
-Reminders: At 20, 10, and 5 minutes remaining
-Usage Tips
-Before Starting
-Check Inventory: Ensure you have enough seeds and fertilizer
-Position Yourself: Stand in your Mog Garden near the furrows
-Clear Target: Make sure no important target is selected
-Zone Stability: Avoid starting during server maintenance
-Set Wait Time: Use //fu config waittime <minutes> if you want custom timing
-Best Practices
-Use //fu status to monitor progress
-Keep the game window active during menu navigation
-Don't move your character during active operations
-Use //fu stop before logging out or changing zones
-Use //fu config show to verify your settings
-Item Names
-Use exact item names with proper capitalization
-Enclose multi-word items in quotes: "Revival Root"
-Common fertilizers: "Miracle Mulch", "Tree Cuttings", "Vegetable Scraps"
-Common seeds: "Revival Root", "Gysahl Greens", "La Theine Cabbage"
-Troubleshooting
-Common Issues
-"Could not find Garden Furrow"
+Changes made with `config` last until the addon is reloaded. They aren't saved to a file.
 
-Solution: Stand closer to the furrows and clear your target
-Note: The addon will continue if it finds at least one furrow
-Only aborts if no furrows can be found at all
-"Item not found" errors
+## How the cycle works
 
-Solution: Verify item names and inventory
-Ensure items are not in storage or on other characters
-Menu navigation problems
+1. **Plant:** targets each furrow and plants the seed.
+2. **Fertilize:** starts right after planting.
+3. **Wait:** 30 minutes by default, with reminders in chat.
+4. **Harvest:** harvests each furrow, then starts over.
 
-Solution: Keep game window active and avoid input during operations
-Stop the addon and restart if menus get stuck
-Cycle stops unexpectedly
+The cycle keeps going as long as at least one furrow works in each step. Messages like "Successfully planted 2 out of 3 furrows" are normal if you have fewer than three.
 
-Solution: Check chat log for error messages
-Use //fu status to see what happened
-Restart with //fu start
-Debug Mode
-Enable debug mode for detailed operation logging:
+## Tips
 
-//fu config debug
-This will show additional information about targeting and menu navigation.
+- Keep the game window active and don't move or press keys while it's working in a menu. It uses key presses.
+- Use `//fu stop` before you zone or log out.
+- Spell item names exactly.
 
-Manual Recovery
-If automated operations fail:
+## Troubleshooting
 
-Use //fu stop to halt operations
-Manually complete any stuck menu interactions
-Check your position and inventory
-Restart with individual commands: //fu plant, //fu fertilize, //fu harvest
-Safety Features
-Operation Locks: Prevents multiple operations from running simultaneously
-User Abort: Can stop operations at any time with //furrow stop
-Error Logging: Clear error messages for troubleshooting
-Cleanup: Automatically stops operations when addon unloads
-Version History
-v3.0: Added configurable wait times, renamed to Furrow2 with short command //fu
-v2.1: Added fertilize cycle and 30-minute wait timing
-v2.0: Enhanced targeting, error handling, and menu navigation
-v1.x: Basic plant and harvest functionality
-Support
-For issues or questions:
+| Problem | What to do |
+|---|---|
+| "Could not find Garden Furrow" | Stand closer to the furrows and clear your target |
+| An item isn't used | Check the spelling, and that it's in your inventory rather than storage |
+| Stuck in a menu | `//fu stop`, close the menu by hand, then run `plant`, `fertilize` or `harvest` on its own |
+| The cycle stopped | Read the chat log, check `//fu status`, then `//fu start`. `//fu config debug` shows more detail |
 
-Check this user guide first
-Enable debug mode to see detailed operation logs
-Verify your setup meets all requirements
-Report persistent issues with specific error messages
-Note: This addon automates game actions. Use responsibly and in accordance with server rules. Always monitor the addon's operation and be prepared to take manual control if needed.
+## Version history
+
+- **3.0:** Adjustable wait time; renamed to Furrow2 with the short command `//fu`
+- **2.1:** Added fertilizing and the 30-minute wait
+- **2.0:** Better targeting, error handling and menu navigation
+- **1.x:** Planting and harvesting
+
+This addon automates game actions. Use it at your own risk, and keep an eye on it while it runs.
